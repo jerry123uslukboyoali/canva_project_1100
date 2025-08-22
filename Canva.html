@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Make your awesome design on Canva</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+    body,
+    html {
+      height: 100%;
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: white;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #9a6fff70;
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f5f5f5;
+    }
+
+   
+    .layout {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+      background: white;
+      min-width: 960px;
+    }
+
+    
+    nav.sidebar {
+      width: 90px;
+      background: #F9F8FE;
+      padding: 1.5rem 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: width 0.3s ease;
+      position: relative;
+      z-index: 20;
+    }
+
+    nav.sidebar.expanded {
+      width: 260px;
+      align-items: flex-start;
+      padding: 1.5rem;
+    }
+
+    .canva-logo {
+      display: none;
+      margin-bottom: 2rem;
+      padding-left: 0.5rem;
+    }
+
+    nav.sidebar.expanded .canva-logo {
+      display: block;
+    }
+
+    .canva-logo img {
+      width: 80px;
+    }
+
+    button.hamburger-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      margin-bottom: 1.5rem;
+      margin-left: 0.5rem;
+    }
+
+    .sidebar-btn {
+      background: #8C52FF;
+      border: none;
+      border-radius: 12px;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .sidebar-btn span {
+      display: none;
+    }
+
+    nav.sidebar.expanded .sidebar-btn {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 0 1rem;
+      background: #8C52FF;
+    }
+
+    nav.sidebar.expanded .sidebar-btn span {
+      display: inline;
+      margin-left: 1rem;
+      color: white;
+      font-weight: 600;
+    }
+
+    .sidebar-nav-link {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      width: 100%;
+      flex-grow: 1;
+      align-items: center;
+    }
+
+    nav.sidebar.expanded .sidebar-nav-link {
+      align-items: flex-start;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      position: relative;
+    }
+
+    .nav-item.active {
+      background-color: #EAE1FF;
+    }
+
+    .nav-item .icon {
+      width: 24px;
+      height: 24px;
+    }
+
+    .nav-item .label {
+      display: none;
+      font-weight: 600;
+      color: #333;
+    }
+
+    nav.sidebar.expanded .nav-item {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 0 1rem;
+    }
+
+    nav.sidebar.expanded .nav-item .label {
+      display: inline;
+      margin-left: 1rem;
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    nav.sidebar.expanded .sidebar-bottom {
+      align-items: flex-start;
+      width: 100%;
+    }
+
+    .sidebar-profile {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .sidebar-profile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+
+    main.content {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 2rem 3rem 3rem 3rem;
+      background: radial-gradient(circle at top left, #dbeeff, white 90%);
+      position: relative;
+    }
+
+    main.content header {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 20px;
+      user-select: none;
+    }
+
+    button.pro-trial {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgb(146 112 253 / 0.5);
+      border: none;
+      color: #5e4ce3;
+      padding: 0.5rem 12px;
+      font-weight: 600;
+      font-size: 14px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      cursor: pointer;
+      transition: box-shadow 0.25s ease;
+      user-select: none;
+    }
+
+    button.pro-trial:hover {
+      box-shadow: 0 10px 40px rgb(146 112 253 / 0.75);
+    }
+
+    button.pro-trial svg {
+      width: 16px;
+      height: 16px;
+      fill: #c1a149;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    h1.main-title {
+      color: #555fe3;
+      font-weight: 600;
+      font-size: 2.3rem;
+      margin-bottom: 12px;
+      text-align: center;
+      user-select: none;
+      text-shadow: 0 0 10px #a7aefa8c;
+    }
+
+
+    .segmented-toggle {
+      display: inline-flex;
+      gap: 0.5rem;
+      margin-bottom: 20px;
+      user-select: none;
+      justify-content: center;
+    }
+
+    .segmented-toggle button {
+      border: 1px solid #c7c2fc8f;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 13.5px;
+      color: #5543c1c7;
+      background: white;
+      user-select: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.2s ease, color 0.3s ease;
+      box-shadow:
+        0 2px 5px #c7c2fc20;
+    }
+
+    .segmented-toggle button svg {
+      width: 13px;
+      height: 13px;
+      fill: currentColor;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .segmented-toggle button.active {
+      border-color: #9a6fff;
+      background: #e1d9ff;
+      color: #5543c1;
+      box-shadow: 0 0 15px #9a6fff80;
+    }
+
+
+    .search-box {
+      max-width: 550px;
+      margin: 0 auto 36px auto;
+      position: relative;
+      border-radius: 18px;
+      box-shadow:
+        0 0 9px #9a6fff99,
+        inset 0 0 10px #87a5ff70;
+      background: white;
+      padding: 0 12px 0 14px;
+      display: flex;
+      align-items: center;
+      user-select: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      font-weight: 400;
+      padding: 10px 14px;
+      border-radius: 18px;
+      user-select: text;
+      color: #555;
+      font-family: inherit;
+    }
+
+    .search-box svg {
+      width: 24px;
+      height: 24px;
+      fill: #999;
+      cursor: pointer;
+      flex-shrink: 0;
+      border-radius: 50%;
+      margin-left: 8px;
+      transition: background-color 0.2s ease;
+      padding: 3px;
+    }
+
+    .search-box svg:hover {
+      background: #9a6fff80;
+      fill: #fff;
+    }
+
+    
+    .template-row {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+      user-select: none;
+    }
+
+    .template-btn {
+      background: white;
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow:
+        inset 0 0 10px #e6effff2,
+        0 1px 3px #9a6fff5e;
+      cursor: pointer;
+      transition: box-shadow 0.15s ease;
+      text-align: center;
+      padding: 0;
+      user-select: none;
+    }
+
+    .template-btn:hover {
+      box-shadow:
+        0 0 20px #9a6fffab,
+        inset 0 0 20px #a895ffab,
+        0 12px 20px #9a6fff80;
+    }
+
+    .template-btn svg,
+    .template-btn img {
+      width: 38px;
+      height: 38px;
+      margin-bottom: 4px;
+      flex-shrink: 0;
+      user-select: none !important;
+    }
+
+    .template-btn span {
+      font-size: 11.5px;
+      color: #222;
+      line-height: 1.2;
+      max-width: 70px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+      user-select: none;
+    }
+
+  
+    section.last-designs {
+      max-width: 1100px;
+      margin: 0 auto;
+      user-select: none;
+    }
+
+    .last-designs-header {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 24px;
+      color: #1d1d2c;
+      user-select: none;
+    }
+
+   
+    .cards-container {
+      display: flex;
+      gap: 18px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      user-select: none;
+    }
+
+    .cards-container::-webkit-scrollbar {
+      height: 9px;
+    }
+
+    .cards-container::-webkit-scrollbar-thumb {
+      background-color: #9a6fff90;
+      border-radius: 99px;
+    }
+
+    .card {
+      flex-shrink: 0;
+      width: 215px;
+      border-radius: 14px;
+      background: #f7f7f7;
+      padding: 12px 12px 14px 12px;
+      box-shadow: 0 1px 3px #bfbdfd52;
+      user-select: none;
+      cursor: default;
+      transition: box-shadow 0.3s ease;
+      border: 1px solid transparent;
+    }
+
+    .card:hover {
+      box-shadow:
+        0 0 20px #7e52ff77,
+        0 9px 22px #aa7aff6b;
+      border-color: #a896ffbc;
+    }
+
+    .card img {
+      border-radius: 10px;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      user-select: none;
+    }
+
+    .card h3 {
+      margin: 8px 0 6px 0;
+      font-size: 14.7px;
+      line-height: 1.15;
+      font-weight: 700;
+      color: #222;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .card-subinfo {
+      font-size: 12px;
+      font-weight: 500;
+      color: #8d8b9d;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      line-height: 1;
+      font-family: Inter, sans-serif;
+    }
+
+    .card-subinfo svg {
+      height: 14px;
+      width: 14px;
+      flex-shrink: 0;
+      fill: #8d8b9d;
+      margin-top: 2px;
+    }
+
+    .card-subinfo span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 95px;
+      user-select: none;
+    }
+
+    .card-badge {
+      background: #6f44ff;
+      border-radius: 999px;
+      padding: 2px 6px 1px 6px;
+      font-size: 11px;
+      color: white;
+      font-weight: 600;
+      height: 20px;
+      line-height: 1;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      flex-shrink: 0;
+    }
+
+    .card-badge.instagram {
+      background: #d14e16;
+    }
+
+    .card-badge.presentation {
+      background: #ed853a;
+    }
+
+    .card-avatar {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      margin-left: 4px;
+      border: 1.5px solid white;
+      object-fit: cover;
+      user-select: none;
+    }
+
+    
+    .question-btn {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: #7e5bff;
+      border-radius: 50%;
+      width: 54px;
+      height: 54px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-weight: 900;
+      font-size: 28px;
+      cursor: pointer;
+      box-shadow: 0 12px 38px #7e56ffbb;
+      user-select: none;
+      border: none;
+      transition: background-color 0.3s ease;
+    }
+
+    .question-btn:hover {
+      background-color: #a088ff;
+      box-shadow: 0 16px 48px #9570ffcc;
+    }
+
+
+    .tooltip-text {
+      position: absolute;
+      white-space: nowrap;
+      background: #5028c2cc;
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 12px;
+      left: 100%;
+      margin-left: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0;
+      pointer-events: none;
+      user-select: none;
+      transition: opacity 0.15s ease;
+      z-index: 30;
+    }
+
+    .sidebar-btn:hover .tooltip-text,
+    nav.sidebar.expanded .tooltip-text {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+  
+    .icon-svg {
+      fill: #9999ff;
+      user-select: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout" id="appLayout">
+
+    <nav class="sidebar" id="sidebar">
+      <div class="canva-logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Canva_logo_2021.svg/2560px-Canva_logo_2021.svg.png" alt="Canva Logo">
+      </div>
+      <button class="hamburger-btn" id="toggleSidebarBtn">
+        <img src="https://img.icons8.com/ios-glyphs/30/menu--v1.png" alt="menu--v1"/>
+      </button>
+      <button class="sidebar-btn">
+        <img src="https://img.icons8.com/ios-filled/50/plus-math.png" alt="plus-math" class="icon" style="filter: brightness(0) invert(1);">
+        <span>Buat</span>
+      </button>
+      <div class="sidebar-nav-link">
+        <div class="nav-item active">
+          <img src="https://img.icons8.com/ios-filled/50/home.png" alt="home" class="icon">
+          <span class="label">Beranda</span>
+        </div>
+        <div class="nav-item">
+          <img src="https://img.icons8.com/ios-filled/50/folder-invoices.png" alt="folder-invoices" class="icon">
+          <span class="label">Proyek</span>
+        </div>
+        <div class="nav-item">
+          <img src="https://img.icons8.com/ios-filled/50/template.png" alt="template" class="icon">
+          <span class="label">Template</span>
+        </div>
+        <div class="nav-item">
+          <img src="https://img.icons8.com/ios-filled/50/crown.png" alt="crown" class="icon">
+          <span class="label">Merek</span>
+        </div>
+        <div class="nav-item">
+          <img src="https://img.icons8.com/ios-filled/50/apps.png" alt="apps" class="icon">
+          <span class="label">Aplikasi</span>
+        </div>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="nav-item">
+          <img src="https://img.icons8.com/ios-filled/50/bell.png" alt="bell" class="icon">
+        </div>
+        <div class="sidebar-profile">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/37b9c493-82f1-4218-9dc7-5469052b47f5.png" alt="User profile picture">
+        </div>
+        <div class="nav-item">
+          <img src="https://img.icons8.com/ios-glyphs/30/trash--v1.png" alt="trash--v1" class="icon">
+          <span class="label">Sampah</span>
+        </div>
+      </div>
+    </nav>
+
+
+    <main class="content" role="main" aria-label="Main Canva Preview Screen">
+      <header>
+        <button class="pro-trial" aria-label="Try Canva Pro for 30 days">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
+            focusable="false" class="crown" role="img" aria-label="Crown icon">
+            <path d="m12 2 3 7h7l-5.5 5 2 7-6-4-6 4 2-7-5.5-5h7z"></path>
+          </svg>
+          Try Canva+ For 30 days
+        </button>
+      </header>
+
+      <h1 class="main-title" role="heading" aria-level="1">What do you want to design?</h1>
+
+      <div class="segmented-toggle" role="tablist" aria-label="Design type selection">
+        <button class="active" role="tab" aria-selected="true" aria-controls="panel-design" id="tab-design" type="button">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+            stroke-linejoin="round" width="16" height="16" aria-hidden="true" focusable="false" style="margin-right: 6px;">
+            <rect x="2.8" y="5.23" width="9.43" height="10.12" rx="1" ry="1" />
+            <path d="M7.682 13.674h2.83m-5.718 0h1.41m6.502-4.643 3.163-2.907a.5.5 0 0 0-.354-.85h-4.679a.25.25 0 0 0-.18.074L10.34 8.674" />
+          </svg>
+          Your Design
+        </button>
+        <button role="tab" aria-selected="false" aria-controls="panel-template" id="tab-template" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" width="16" height="16" aria-hidden="true" focusable="false" style="margin-right: 6px;">
+            <rect x="3" y="3" width="7" height="7" rx="1" ry="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1" ry="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1" ry="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1" ry="1"></rect>
+          </svg>
+          Template
+        </button>
+        <button role="tab" aria-selected="false" aria-controls="panel-ai" id="tab-ai" type="button">
+          <svg width="18" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;">
+            <circle cx="9" cy="8" r="7" />
+            <path d="M9 1v8l5 5" />
+          </svg>
+          AI Canva+
+        </button>
+      </div>
+
+      <form class="search-box" role="search" aria-label="Search designs, folders, and uploads" onsubmit="return false;">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#666" stroke-width="1.5" stroke-linecap="round"
+          stroke-linejoin="round" height="20" width="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input type="search" placeholder="Search designs, folders, and uploads" aria-label="Search input" />
+        <button type="submit" aria-label="Search">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#666" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" height="24" width="24" viewBox="0 0 24 24">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+      </form>
+
+      <div class="template-row" role="list" aria-label="Design templates and options">
+        <button class="template-btn" type="button" aria-label="CV Resume design">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="#af88f9" viewBox="0 0 24 24" width="38" height="38"
+            focusable="false" aria-hidden="true">
+            <rect x="6" y="6" width="12" height="12" rx="3" ry="3" stroke="none"></rect>
+            <path d="M9 13h6M9 10h6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>CV<br />JoB?!...</span>
+        </button>
+        <button class="template-btn" type="button" aria-label="Sheet design">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="#2e8cef" viewBox="0 0 24 24" width="38" height="38"
+            focusable="false" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="2" ry="2" stroke="none"></rect>
+            <path d="M7 7h10M7 11h10M7 15h10" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Sheet</span>
+        </button>
+        <button class="template-btn" type="button" aria-label="Document design">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="#208091" viewBox="0 0 24 24" width="38" height="38"
+            focusable="false" aria-hidden="true">
+            <rect x="6" y="3" width="12" height="18" rx="4" ry="4" stroke="none"></rect>
+            <path d="M9 16h6M9 12h6M9 8h6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Docs</span>
+        </button>
+        <button class="template-btn" type="button" aria-label="Whiteboard design">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="#17964c" viewBox="0 0 24 24" width="38" height="38"
+            focusable="false" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" stroke="none"></circle>
+            <path d="M7 12h10M7 16h6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Whiteboards</span>
+        </button>
+        <button class="template-btn" type="button" aria-label="Presentation design">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="#fc6419" viewBox="0 0 24 24" width="38" height="38"
+            focusable="false" aria-hidden="true">
+            <path d="M3 6h18v12H3z" stroke="none" />
+            <circle cx="12" cy="12" r="5" fill="#fff" />
+          </svg>
+          <span>Presentation</span>
+        </button>
+        <button class="template-btn" type="button" aria-label="Social Media design">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="#fb5e6d" viewBox="0 0 24 24" width="38" height="38"
+            focusable="false" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" stroke="none" />
+            <path d="M9 12l2 2 4-4" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+          <span>Media Social</span>
+        </button>
+        <button class="template-btn" type="button" aria-label="Photo Editor design">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="#fc4986" viewBox="0 0 24 24" width="38" height="38"
+            focusable="false" aria-hidden="true">
+            <circle cx="12" cy="12" r="11" stroke="none" />
+            <path d="M12 7l3 5-3 5-3-5 3-5z" fill="#fff" />
+          </svg>
+          <span>Photo Editor</span>
+        </button>
+        <button class="template-btn" type="button" aria-label="Video design">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="#dc46ff" viewBox="0 0 24 24" width="38" height="38"
+            focusable="false" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="2" ry="2" stroke="none" />
+            <polygon points="10,8 16,12 10,16" fill="#fff" />
+          </svg>
+          <span>Video</span>
+        </button>
+        <button class="template-btn" type="button" aria-label="Printing design">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="#8d59ff" viewBox="0 0 24 24" width="38" height="38"
+            focusable="false" aria-hidden="true">
+            <rect x="6" y="9" width="12" height="9" rx="2" ry="2" stroke="none"></rect>
+            <path d="M6 14h12" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+            <circle cx="18" cy="18" r="1" fill="#fff" />
+          </svg>
+          <span>Copy</span>
+        </button>
+        <button class="template-btn" type="button" aria-label="Website design">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="#3e57fc" viewBox="0 0 24 24" width="38" height="38"
+            focusable="false" aria-hidden="true">
+            <rect x="4" y="6" width="16" height="12" rx="2" ry="2" stroke="none" />
+            <circle cx="8" cy="12" r="1" fill="#fff" />
+            <circle cx="16" cy="12" r="1" fill="#fff" />
+          </svg>
+          <span>Websites</span>
+        </button>
+        <button class="template-btn" type="button" aria-label="Custom Size design">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="#777" viewBox="0 0 24 24" width="38" height="38"
+            focusable="false" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="4" ry="4" stroke="none" />
+            <path d="M9 15l6-6" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+            <path d="M9 9v6h6" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span>Custom Size</span>
+        </button>
+        <button class="template-btn" type="button" aria-label="Upload design">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#565656" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round" width="38" height="38" viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+            <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7" />
+            <path d="M12 16v-10" />
+            <path d="M16 6l-4-4-4 4" />
+          </svg>
+          <span>Uploads</span>
+        </button>
+        <button class="template-btn" type="button" aria-label="More options">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="#636363" viewBox="0 0 24 24" width="38" height="38" aria-hidden="true" focusable="false">
+            <circle cx="5" cy="12" r="2"></circle>
+            <circle cx="12" cy="12" r="2"></circle>
+            <circle cx="19" cy="12" r="2"></circle>
+          </svg>
+          <span>Others</span>
+        </button>
+      </div>
+
+      <section class="last-designs" aria-label="Recent designs">
+        <div class="last-designs-header">Your Recent Design</div>
+        <div class="cards-container" role="list">
+          <article class="card" role="listitem" aria-labelledby="design-title-1" tabindex="0">
+            <img src="artworks-Gm7Ry7N9QyCpfzto-OCF4yA-t500x500.jpeg" alt="Preview of Hostify - ID design with soft pink and yellow tones, a woman posing in front" loading="lazy" />
+            <h3 id="design-title-1" title="Hostify - ID">how to be stay young</h3>
+            <div class="card-subinfo" aria-label="Document size A4, edited one hour ago">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#af88f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true" focusable="false">
+                <rect x="9" y="2" width="6" height="20" rx="2"></rect>
+              </svg>
+              <span>A4 • Edited 1 day ago</span>
+              <div class="card-badge" aria-label="Google account design">G</div>
+            </div>
+          </article>
+
+          <article class="card" role="listitem" aria-labelledby="design-title-2" tabindex="0">
+            <img src="images (4).jpeg" alt="Preview of Oranye dan Krem Modern 5 design, orange and cream color scheme with icons and arrows" loading="lazy" />
+            <h3 id="design-title-2" title="Oranye dan Krem Modern 5">How to be a better person</h3>
+            <div class="card-subinfo" aria-label="Instagram content, edited 14 days ago">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ca760a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true" focusable="false">
+                <rect x="4" y="4" width="16" height="16" rx="4"></rect>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <span>Instagram Content • Edited 14 days ago</span>
+              <div class="card-badge instagram" aria-label="Instagram design">G</div>
+            </div>
+          </article>
+
+          <article class="card" role="listitem" aria-labelledby="design-title-3" tabindex="0">
+            <img src="dff18bd7-4606-4046-957a-939174a3cb1d.jpg.1024.0.jpg" alt="Preview of Budi pekerti design, cream and brown tones with cartoon of group of people happy and thankfulness theme" loading="lazy" />
+            <h3 id="design-title-3" title="Budi pekerti">????</h3>
+            <div class="card-subinfo" aria-label="Presentation, edited 14 days ago">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ed853a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true" focusable="false">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <path d="M9 8h6v8H9z"></path>
+              </svg>
+              <span>Presentation • Edited 1 months ago</span>
+             </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <button aria-label="Help and Support" class="question-btn" title="Help and Support" type="button" tabindex="0">?</button>
+
+  <script>
+ 
+    (function () {
+      const sidebar = document.getElementById('sidebar');
+      const toggleBtn = document.getElementById('toggleSidebarBtn');
+      const navItems = document.querySelectorAll('.nav-item');
+
+      toggleBtn.addEventListener('click', function () {
+        sidebar.classList.toggle('expanded');
+      });
+
+      navItems.forEach(item => {
+        item.addEventListener('click', () => {
+          navItems.forEach(i => i.classList.remove('active'));
+          item.classList.add('active');
+        });
+      });
+    })();
+  </script>
+
+</body>
+
+</html>
